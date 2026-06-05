@@ -1,0 +1,28 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: ingress
+  annotations:
+    # Tells AWS to create an internet-facing Application Load Balancer
+    alb.ingress.kubernetes.io/scheme: internet-facing
+    # Directs traffic to your services using HTTP
+    alb.ingress.kubernetes.io/target-type: ip
+spec:
+  ingressClassName: alb # Changed from nginx to alb
+  rules:
+  - http:
+      paths:
+      - path: /api
+        pathType: Prefix
+        backend:
+          service:
+            name: contactback-service
+            port:
+              number: 5000
+      - path: /
+        pathType: Prefix
+        backend:
+           service:
+             name: contactfront-service
+             port: 
+               number: 8007

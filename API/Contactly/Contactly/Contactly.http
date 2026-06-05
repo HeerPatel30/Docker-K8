@@ -1,0 +1,6 @@
+@Contactly_HostAddress = http://k8s-contacta-ingress-158315bd92-754222004.us-east-1.elb.amazonaws.com
+
+GET {{Contactly_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

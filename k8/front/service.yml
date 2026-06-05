@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: contactfront-service
+  namespace: contactapp
+spec:
+  selector:
+    app: contactfront
+  type: NodePort
+  ports:
+    - protocol: TCP
+      port: 8007       # Clean URL access without typing a port number
+      targetPort: 80   # Matches your container port

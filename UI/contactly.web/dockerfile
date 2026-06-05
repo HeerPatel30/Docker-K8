@@ -1,0 +1,11 @@
+# Use the official lightweight NGINX image
+FROM nginx:alpine
+
+# Copy the static build assets from your local folder to NGINX HTML directory
+COPY dist/contactly.web/browser /usr/share/nginx/html
+
+# Expose port 80 (default NGINX port)
+EXPOSE 80
+
+# Start NGINX in the foreground
+CMD ["nginx", "-g", "daemon off;"]

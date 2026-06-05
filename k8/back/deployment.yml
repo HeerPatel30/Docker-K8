@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: contactback
+  labels:
+    app: contactback
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: contactback
+  template:
+    metadata:
+      labels:
+        app: contactback
+    spec:
+      containers:
+      - name: contactback
+        image: shrutitandel/contactback
+        ports:
+        - containerPort: 5000
+        volumeMounts:
+        - name: back-port
+          mountPath: "/etc/port"
+          readOnly: true
+      volumes:
+      - name: back-port
+        configMap:
+          name: back-port-config

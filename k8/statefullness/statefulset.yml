@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: front-statefulset
+spec:
+  serviceName: "contactfront-service"
+  replicas: 2
+  selector:
+    matchLabels:
+      app: contactfrontstate
+  template:
+    metadata:
+      labels:
+        app: contactfrontstate
+    spec:
+      containers:
+      - name: contactfrontstate
+        image: shrutitandel/contactfront
+        ports:
+        - containerPort: 80
+

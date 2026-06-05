@@ -1,0 +1,19 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-egress-to-qa
+  namespace: dev
+spec:
+  podSelector:
+    matchLabels:
+      app: contactback  # Matches your dev pods
+  policyTypes:
+  - Egress
+  egress:
+  - to:
+    - namespaceSelector:
+        matchLabels:
+          environment: qa
+      podSelector: 
+        matchLabels:
+           app: contactfront

@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: contactfront
+  labels:
+    app: contactfront
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: contactfront
+  template:
+    metadata:
+      labels:
+        app: contactfront
+    spec:
+      containers:
+      - name: contactfront
+        image: shrutitandel/k8front
+        ports:
+        - containerPort: 80
